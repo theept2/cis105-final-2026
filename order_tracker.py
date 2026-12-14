@@ -70,11 +70,46 @@ def print_low_stock_report():
         print("All stock levels look fine.")
 
 
+def find_orders(customer):
+    """Return orders whose customer name contains the search text.
+
+    The search is case-insensitive, so a full name or part of a name works.
+    """
+    search_text = customer.strip().casefold()
+    if not search_text:
+        return []
+
+    matching_orders = []
+    for order in orders:
+        if search_text in order["customer"].casefold():
+            matching_orders.append(order)
+
+    return matching_orders
+
+
+def show_example_search():
+    """Demonstrate the customer search with the example name 'ava'."""
+    search_term = "ava"
+    matching_orders = find_orders(search_term)
+
+    print("\n--- Customer Search ---")
+    print("Example search for:", search_term)
+    if matching_orders:
+        for order in matching_orders:
+            print(
+                "Order", order["id"], "-", order["customer"],
+                "-", order["item"], "- quantity:", order["qty"]
+            )
+    else:
+        print("No matching orders found.")
+
+
 def main():
     """Run the order tracker reports and the example customer search."""
     print_daily_totals()
     print_receipts()
     print_low_stock_report()
+    show_example_search()
 
 
 if __name__ == "__main__":
